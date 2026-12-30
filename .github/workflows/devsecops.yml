@@ -70,7 +70,7 @@ jobs:
 
     steps:
       - name: Download Docker Image
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: docker-image
 
@@ -95,7 +95,7 @@ jobs:
 
     steps:
       - name: Download Docker Image
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: docker-image
 
@@ -139,7 +139,7 @@ jobs:
 
     steps:
       - name: Download Deployment Result
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: deployment-status
 
@@ -150,7 +150,7 @@ jobs:
             deployment-status.txt
 
       - name: Download Docker Image
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           name: docker-image
 
