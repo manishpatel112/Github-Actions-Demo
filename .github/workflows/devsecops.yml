@@ -1,0 +1,61 @@
+name: DevSecOps CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  devsecops:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run Unit Tests
+        run: pytest -v
+
+      - name: Build Docker Image
+        run: docker build -t devsecops-demo:latest .
+
+      - name: Trivy Security Scan
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: devsecops-demo:latest
+          format: table
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: true
+
+      - name: Deploy to Staging
+        run: |
+          docker run -d \
+            --name staging-app \
+            -p 5000:5000 \
+            devsecops-demo:latest
+
+      - name: Application Health Check
+        run: |
+          for i in $(seq 1 10); do
+            if curl --fail http://localhost:5000/health; then
+              echo "Deployment Successful!"
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs staging-app
+          exit 1
