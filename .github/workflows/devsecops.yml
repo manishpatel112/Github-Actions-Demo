@@ -31,10 +31,7 @@ jobs:
           pip install pytest
 
       - name: Run Unit Tests
-        run: |
-          pytest -v
-          echo "Simulating unit test failure"
-          exit 1
+        run: pytest -v
 
   # JOB 2: DOCKER BUILD
   docker-build:
