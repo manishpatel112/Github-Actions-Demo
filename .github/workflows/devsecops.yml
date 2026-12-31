@@ -165,7 +165,7 @@ jobs:
       - name: Verify Application Health
         run: |
           for i in $(seq 1 10); do
-            if curl --fail http://localhost:5000/health; then
+            if curl --fail http://localhost:5000/health-failed; then
               echo ""
               echo "Application is HEALTHY!"
               echo "DevSecOps Pipeline SUCCESSFUL!"
