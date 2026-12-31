@@ -105,7 +105,7 @@ jobs:
           docker run -d \
             --name staging-app \
             -p 5000:5000 \
-            invalid-demo-image:nonexistent
+            devsecops-demo:${{ github.sha }}
 
       - name: Verify Container Running
         run: |
