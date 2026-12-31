@@ -85,6 +85,11 @@ jobs:
           exit-code: '1'
           ignore-unfixed: true
 
+       - name: Simulate Security Gate Failure
+         run: |
+          echo "DEMO: Security validation failed!"
+          exit 1
+
 
   # JOB 4: STAGING DEPLOYMENT
   staging-deployment:
