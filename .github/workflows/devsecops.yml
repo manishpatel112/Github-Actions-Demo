@@ -178,3 +178,4 @@ jobs:
           echo "Application health check FAILED!"
           docker logs health-check-app
           exit 1
+
